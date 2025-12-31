@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mensagem Especial</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0d1b2a, #1b263b, #415a77);
+      color: white;
+      overflow-x: hidden;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-top: 100px;
+      animation: fadeIn 2s ease-in-out;
+    }
+    p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 20px auto;
+      line-height: 1.6;
+      animation: fadeInUp 2.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    /* Confetti */
+    .confetti {
+      width: 10px;
+      height: 10px;
+      background-color: gold;
+      position: absolute;
+      top: -10px;
+      animation: fall 4s linear infinite;
+      opacity: 0.8;
+      border-radius: 2px;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+    .footer {
+      margin-top: 60px;
+      font-size: 1rem;
+      opacity: 0.7;
+      animation: fadeIn 4s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <img src="./imagens/foto.png?leader" alt="Foto do líder" style="width:250px;height:250px;object-fit:cover;border-radius:50%;border:6px solid gold;box-shadow:0 0 20px gold;margin-top:30px;animation:fadeIn 2s ease-in-out;" />
+  <h1>Parabéns pelo seu Ano de Liderança!</h1>
+  <p>
+    Querido Zaqueu Afranio, queremos reconhecer e agradecer profundamente pela forma exemplar com que guiou nossa equipa ao longo deste ano.
+    A sua visão, dedicação e capacidade de nos inspirar foram fundamentais para cada conquista que alcançamos.
+  </p>
+  <p>
+    Que o próximo ano seja ainda mais brilhante, repleto de sucessos, saúde e realizações. Obrigado por ser mais que um líder,
+    mas uma verdadeira inspiração para todos nós.
+  </p>
+  <h1>✨ Feliz Ano Novo! ✨</h1>
+
+  <!-- Confetti generation -->
+  <script>
+    function createConfetti() {
+      for (let i = 0; i < 150; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        confetti.style.width = confetti.style.height = (Math.random() * 8 + 5) + 'px';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+    createConfetti();
+    setInterval(createConfetti, 5000);
+  </script>
+
+  <div class="footer">Com estima e respeito, a equipa.</div>
+</body>
+</html>
